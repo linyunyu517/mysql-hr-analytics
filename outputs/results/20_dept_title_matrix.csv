@@ -1,0 +1,37 @@
+﻿部门,职位,人数,平均年薪,平均司龄
+Customer Service,Senior Staff,11268,70281,12.7
+Customer Service,Staff,3574,57401,9.8
+Customer Service,Senior Engineer,1790,71224,12.8
+Customer Service,Engineer,627,59585,10.7
+Customer Service,Technique Leader,241,66932,12.1
+Customer Service,Assistant Engineer,68,59025,9.4
+Development,Senior Engineer,38816,70970,12.7
+Development,Engineer,14040,59757,10.2
+Development,Technique Leader,5477,67967,12.1
+Development,Assistant Engineer,1652,57633,10.0
+Development,Senior Staff,1085,68528,12.8
+Development,Staff,315,55878,9.6
+Finance,Senior Staff,9545,81768,12.7
+Finance,Staff,2891,67967,9.8
+Human Resources,Senior Staff,9824,67075,12.7
+Human Resources,Staff,3073,53840,9.8
+Marketing,Senior Staff,11290,83318,12.7
+Marketing,Staff,3551,69690,9.7
+Production,Senior Engineer,33625,71209,12.8
+Production,Engineer,12081,60009,10.2
+Production,Technique Leader,4723,67756,12.0
+Production,Assistant Engineer,1402,57283,9.6
+Production,Senior Staff,1123,68759,12.9
+Production,Staff,349,55477,9.7
+Quality Management,Senior Engineer,9458,68814,12.7
+Quality Management,Engineer,3405,57330,10.2
+Quality Management,Technique Leader,1293,65111,12.0
+Quality Management,Assistant Engineer,389,55547,9.8
+Research,Senior Staff,9092,71204,12.7
+Research,Staff,2870,57949,9.7
+Research,Senior Engineer,2250,70668,12.7
+Research,Engineer,830,60417,10.2
+Research,Technique Leader,321,66061,11.9
+Research,Assistant Engineer,77,58622,9.8
+Sales,Senior Staff,28797,91985,12.7
+Sales,Staff,8903,78720,9.8

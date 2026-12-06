@@ -1,0 +1,8 @@
+﻿场景,业务问题,优化手段,优化前_ms,优化后_ms,提速倍数,执行计划_优化前,执行计划_优化后,状态
+Top-N 高薪查询,找出薪资最高的 20 名员工,新增 salary 索引（B-Tree），把全表排序变成反向索引扫描,322.62,0.15,2196.2,"type=None, key=NULL, rows≈Using filesort, partitions=ALL","type=None, key=4, rows≈, partitions=index",ok
+按年份筛选取薪,统计 1997 年生效的薪资记录条数,列被函数包裹导致索引失效 → 在 ETL 中物化 salary_year 并建索引,241.52,22.04,11.0,"type=None, key=NULL, rows≈Using where, partitions=ALL","type=idx_year, key=2, rows≈Using index, partitions=ref",ok
+薪资区间筛选（低选择性过滤）,统计年薪在 9-9.1 万之间的员工数,salary 索引把全表扫描（2.84M 行）变成范围扫描（几千行）,214.56,2.2,97.5,"type=None, key=NULL, rows≈Using where, partitions=ALL","type=idx_salary, key=4, rows≈Using where; Using index, partitions=range",ok
+按年份扫描大表,统计 1997 年全年的薪资总额与人数,RANGE(YEAR(from_date)) 分区 + 分区裁剪，只扫 1/18 的数据,267.58,32.58,8.2,"type=None, key=NULL, rows≈Using where, partitions=ALL","type=None, key=NULL, rows≈Using where, partitions=ALL",ok
+部门薪酬排名（实时聚合 vs 预聚合）,各部门人数与人均薪资排名,把 3 表 join + 聚合的结果固化成 ADS 宽表，查询退化为单表扫描,1091.9,0.45,2405.1,"type=PRIMARY, key=NULL, rows≈Using temporary; Using filesort, partitions=ALL","type=None, key=NULL, rows≈Using filesort, partitions=ALL",ok
+窗口函数实时计算 vs 物化,统计每次调薪的涨幅分布（需要对 2.84M 行做 LAG 取上一次薪资）,把 LAG 结果物化成 DWS 表，分析侧退化为简单 GROUP BY,32068.9,1537.52,20.9,"type=None, key=NULL, rows≈Using where; Using temporary; Using filesort, partitions=ALL","type=idx_pct, key=NULL, rows≈Using where; Using temporary; Using filesort, partitions=ALL",ok
+自定义函数 vs 内联 CASE,统计处于 L4 薪资档的员工数,UDF 每行调用一次（2.84M 次）→ 内联 CASE WHEN 不产生函数调用开销,5949.37,298.85,19.9,"type=None, key=NULL, rows≈, partitions=ALL","type=None, key=NULL, rows≈, partitions=ALL",ok

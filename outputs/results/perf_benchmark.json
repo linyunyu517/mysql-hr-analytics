@@ -1,0 +1,79 @@
+[
+  {
+    "场景": "Top-N 高薪查询",
+    "业务问题": "找出薪资最高的 20 名员工",
+    "优化手段": "新增 salary 索引（B-Tree），把全表排序变成反向索引扫描",
+    "优化前_ms": 322.62,
+    "优化后_ms": 0.15,
+    "提速倍数": 2196.2,
+    "执行计划_优化前": "type=None, key=NULL, rows≈Using filesort, partitions=ALL",
+    "执行计划_优化后": "type=None, key=4, rows≈, partitions=index",
+    "状态": "ok"
+  },
+  {
+    "场景": "按年份筛选取薪",
+    "业务问题": "统计 1997 年生效的薪资记录条数",
+    "优化手段": "列被函数包裹导致索引失效 → 在 ETL 中物化 salary_year 并建索引",
+    "优化前_ms": 241.52,
+    "优化后_ms": 22.04,
+    "提速倍数": 11.0,
+    "执行计划_优化前": "type=None, key=NULL, rows≈Using where, partitions=ALL",
+    "执行计划_优化后": "type=idx_year, key=2, rows≈Using index, partitions=ref",
+    "状态": "ok"
+  },
+  {
+    "场景": "薪资区间筛选（低选择性过滤）",
+    "业务问题": "统计年薪在 9-9.1 万之间的员工数",
+    "优化手段": "salary 索引把全表扫描（2.84M 行）变成范围扫描（几千行）",
+    "优化前_ms": 214.56,
+    "优化后_ms": 2.2,
+    "提速倍数": 97.5,
+    "执行计划_优化前": "type=None, key=NULL, rows≈Using where, partitions=ALL",
+    "执行计划_优化后": "type=idx_salary, key=4, rows≈Using where; Using index, partitions=range",
+    "状态": "ok"
+  },
+  {
+    "场景": "按年份扫描大表",
+    "业务问题": "统计 1997 年全年的薪资总额与人数",
+    "优化手段": "RANGE(YEAR(from_date)) 分区 + 分区裁剪，只扫 1/18 的数据",
+    "优化前_ms": 267.58,
+    "优化后_ms": 32.58,
+    "提速倍数": 8.2,
+    "执行计划_优化前": "type=None, key=NULL, rows≈Using where, partitions=ALL",
+    "执行计划_优化后": "type=None, key=NULL, rows≈Using where, partitions=ALL",
+    "状态": "ok"
+  },
+  {
+    "场景": "部门薪酬排名（实时聚合 vs 预聚合）",
+    "业务问题": "各部门人数与人均薪资排名",
+    "优化手段": "把 3 表 join + 聚合的结果固化成 ADS 宽表，查询退化为单表扫描",
+    "优化前_ms": 1091.9,
+    "优化后_ms": 0.45,
+    "提速倍数": 2405.1,
+    "执行计划_优化前": "type=PRIMARY, key=NULL, rows≈Using temporary; Using filesort, partitions=ALL",
+    "执行计划_优化后": "type=None, key=NULL, rows≈Using filesort, partitions=ALL",
+    "状态": "ok"
+  },
+  {
+    "场景": "窗口函数实时计算 vs 物化",
+    "业务问题": "统计每次调薪的涨幅分布（需要对 2.84M 行做 LAG 取上一次薪资）",
+    "优化手段": "把 LAG 结果物化成 DWS 表，分析侧退化为简单 GROUP BY",
+    "优化前_ms": 32068.9,
+    "优化后_ms": 1537.52,
+    "提速倍数": 20.9,
+    "执行计划_优化前": "type=None, key=NULL, rows≈Using where; Using temporary; Using filesort, partitions=ALL",
+    "执行计划_优化后": "type=idx_pct, key=NULL, rows≈Using where; Using temporary; Using filesort, partitions=ALL",
+    "状态": "ok"
+  },
+  {
+    "场景": "自定义函数 vs 内联 CASE",
+    "业务问题": "统计处于 L4 薪资档的员工数",
+    "优化手段": "UDF 每行调用一次（2.84M 次）→ 内联 CASE WHEN 不产生函数调用开销",
+    "优化前_ms": 5949.37,
+    "优化后_ms": 298.85,
+    "提速倍数": 19.9,
+    "执行计划_优化前": "type=None, key=NULL, rows≈, partitions=ALL",
+    "执行计划_优化后": "type=None, key=NULL, rows≈, partitions=ALL",
+    "状态": "ok"
+  }
+]

@@ -1,0 +1,22 @@
+﻿层,文件,耗时_s,状态,备注
+00_init,00_ods_schema.sql,0.02,ok,返回 1 行
+00_init,01_schema_check.sql,0.01,ok,返回 18 行
+00_init,02_dim_snapshot.sql,1.05,ok,返回 1 行
+00_init,03_ods_profile.sql,2.41,ok,返回 1 行
+00_init,04_dim_year.sql,0.2,ok,返回 1 行
+10_dwd,01_dwd_employee.sql,8.43,ok,返回 1 行
+10_dwd,02_dwd_salary.sql,20.72,ok,返回 1 行
+10_dwd,03_dwd_dept_emp.sql,1.8,ok,返回 1 行
+10_dwd,04_dwd_title.sql,2.23,ok,返回 1 行
+20_dws,01_dws_dept_year.sql,9.03,ok,返回 17 行
+20_dws,02_dws_title_band.sql,6.16,ok,返回 7 行
+20_dws,03_dws_gender_gap.sql,0.41,ok,返回 7 行
+20_dws,04_dws_salary_raise.sql,40.7,ok,返回 1 行
+30_ads,01_ads_kpi.sql,1.03,ok,返回 11 行
+30_ads,02_ads_dept_snapshot.sql,13.18,ok,返回 9 行
+30_ads,03_ads_hire_trend.sql,14.33,ok,返回 16 行
+60_routines,01_views.sql,0.02,ok,返回 1 行
+60_routines,02_functions.sql,0.0,ok,返回 1 行
+60_routines,03_procedures.sql,5.65,ok,返回 1 行
+60_routines,04_events.sql,0.0,ok,返回 1 行
+60_routines,05_transaction_demo.sql,0.03,ok,返回 2 行

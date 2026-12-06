@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hr-analytics"
+version = "1.0.0"
+description = "MySQL 人力资源数据分析：分层建模 + 指标体系 + 性能优化"
+requires-python = ">=3.10"
+dependencies = ["PyMySQL>=1.1", "PyYAML>=6.0", "pandas>=2.0", "openpyxl>=3.1", "tabulate>=0.9"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

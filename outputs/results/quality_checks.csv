@@ -1,0 +1,8 @@
+﻿检查项,文件,结果,说明
+行数对账：DWD 必须与 ODS 完全一致（除显式过滤的脏数据）,01_row_count.sql,PASS,全部对账通过
+主键唯一性：维度表不能有一人多行,02_key_uniqueness.sql,PASS,无违规记录
+时间合理性：不允许 to_date < from_date 或未来日期,03_date_sanity.sql,PASS,无违规记录
+引用完整性：事实表不能有孤儿记录,04_orphan_check.sql,PASS,无违规记录
+现任记录唯一性：每个员工最多一条当前薪资 / 当前部门,05_current_uniqueness.sql,PASS,无违规记录
+ADS 与实时聚合对账（偏差 > 1 元即视为口径漂移）,06_ads_consistency.sql,PASS,无违规记录
+指标合理性：比例在 0-1、金额非负、人数非负,07_kpi_sanity.sql,PASS,无违规记录
